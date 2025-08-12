@@ -5,7 +5,7 @@ const session = require('koa-session').default;
 const serve = require('koa-static');
 const path = require('path');
 const send = require('koa-send');
-require('dotenv').config();
+const { NODE_ENV } = require('./config');
 
 const { runMigrations } = require('./db');
 const authRouter = require('./auth');
@@ -43,6 +43,6 @@ runMigrations()
   })
   .finally(() => {
     app.listen(port, () => {
-      console.log(`Server listening on http://localhost:${port}`);
+      console.log(`Server (${NODE_ENV}) listening on http://localhost:${port}`);
     });
   });
